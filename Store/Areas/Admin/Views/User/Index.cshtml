@@ -1,0 +1,48 @@
+﻿@model IEnumerable<IdentityUser>
+
+
+<div class="text-center my-5">
+    <div class="display-6">Users</div>
+</div>
+
+<div class="d-flex justify-content-end my-3">
+    <a asp-action="Create" class="btn btn-outline-success">
+        <i class="fa fa-plus"></i>
+        Add User
+    </a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Username</th>
+            <th>Roles</th>
+            <th>Operations</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (IdentityUser user in Model)
+        {
+            <tr>
+                <td>@user.Id</td>
+                <td>@user.UserName</td>
+                <td user-name="@user.UserName" user-role></td>
+                <td>
+                    <div class="btn-group">
+                        <a class="btn btn-warning rounded-0" asp-action="Update" asp-route-id="@user.UserName">Edit</a>
+                        <a class="btn btn-info rounded-0" asp-action="ResetPassword" asp-route-id="@user.UserName">Reset Password</a>
+                        <form method="post" asp-action="Delete">
+                            <input type="hidden" name="UserName" value="@user.UserName">
+                            <button class="btn btn-danger rounded-0" type="submit">
+                                <i class="fa fa-solid fa-trash"></i>
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
